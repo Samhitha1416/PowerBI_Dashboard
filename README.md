@@ -62,29 +62,81 @@ After deployment and processing, the Fact Product measure group becomes queryabl
 ## Question 3: Design Star Schema
 
 
-<img width="1359" height="600" alt="star_schema" src="https://github.com/user-attachments/assets/e8f65527-7b5c-445c-b298-bd2b923417d4" />
+![star_schema](screenshots/star_schema.png)
 
-### 1. Fact Table (Sales)
-- **OrderID:** Unique sales transaction ID  
-- **CustomerID:** Links to Customers table  
-- **DateID:** Links to Dates table  
-- **ProductID:** Links to Products table  
-- **Quantity:** Number of items sold  
-- **Price:** Price per item  
-- **TotalSales:** Calculated as Quantity × Price (main metric)  
 
-### 2. Dimension Tables
-- **Customers**
-  - CustomerID (PK), CustomerName, CustomerAge, CustomerCity  
-- **Products**
-  - ProductID (PK), ProductName, Category, Price  
-- **Dates**
-  - DateID (PK), Date, Month, Year  
+1. **Open SmartDraw** (either desktop app or online version).  
+2. From the **Home Screen**, select:  
+   `Import > Import PlantUML`  
+   *(or choose **UML Diagram → Import PlantUML**)*  
+3. A code editor window will open.  
+4. **Paste the following PlantUML code:**  
 
-### 3. Relationships
-- **One-to-Many**:
-  - One customer → many sales  
-  - One product → many sales  
-  - One date → many sales
+```plantuml
+@startuml
+entity FactSales {
+  + SaleID : int <<PK>>
+  --
+  DateID : int <<FK>>
+  ProductID : int <<FK>>
+  CustomerID : int <<FK>>
+  StoreID : int <<FK>>
+  --
+  QuantitySold : int
+  SalesAmount : decimal
+  Discount : decimal
+  Profit : decimal
+}
+
+entity DimDate {
+  + DateID : int <<PK>>
+  --
+  FullDate : date
+  Day : int
+  Month : int
+  Quarter : int
+  Year : int
+}
+
+entity DimProduct {
+  + ProductID : int <<PK>>
+  --
+  ProductName : string
+  Category : string
+  SubCategory : string
+  Brand : string
+  Price : decimal
+}
+
+entity DimCustomer {
+  + CustomerID : int <<PK>>
+  --
+  CustomerName : string
+  Gender : string
+  AgeGroup : string
+  City : string
+  State : string
+  Country : string
+}
+
+entity DimStore {
+  + StoreID : int <<PK>>
+  --
+  StoreName : string
+  StoreType : string
+  City : string
+  State : string
+  Country : string
+}
+
+FactSales }o--|| DimDate
+FactSales }o--|| DimProduct
+FactSales }o--|| DimCustomer
+FactSales }o--|| DimStore
+@enduml
+```
+5. Click Import / Generate Diagram.
+
+6. SmartDraw will create the UML diagram in editable form.
 
   
